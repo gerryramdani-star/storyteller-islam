@@ -899,22 +899,22 @@
         storytellerIslami: {
           label: 'storyteller-islami (SKILL.md)',
           fileName: 'storyteller-islami-SKILL.md',
-          url: '', // <-- Isi URL Google Drive / Lynk / Cloudflare di sini (misal: 'https://drive.google.com/...')
+          url: './downloads/storyteller-islami.zip', // <-- Sesuaikan path jika nama folder/file berbeda
         },
         editorialCarousel: {
           label: 'editorial-carousel (SKILL.md)',
           fileName: 'editorial-carousel-SKILL.md',
-          url: '', // <-- Isi URL Google Drive / Lynk / Cloudflare di sini
+          url: './downloads/editorial-carousel.zip', // <-- Sesuaikan path jika nama folder/file berbeda
         },
       },
       webApps: {
         webApp1: {
           label: 'Bonus Web App #1',
-          url: '', // <-- Isi URL Web App Gratis 1 di sini (misal: 'https://app1.domainkamu.com')
+          url: 'https://zikirqu.netlify.app', // <-- Isi URL Web App Gratis 1 di sini (misal: 'https://app1.domainkamu.com')
         },
         webApp2: {
           label: 'Bonus Web App #2',
-          url: '', // <-- Isi URL Web App Gratis 2 di sini (misal: 'https://app2.domainkamu.com')
+          url: 'https://khatamqu.netlify.app', // <-- Isi URL Web App Gratis 2 di sini (misal: 'https://app2.domainkamu.com')
         },
       },
     };
@@ -1024,46 +1024,46 @@
     });
 
     // 4. Prompt Example Tabs (Storyteller Islami / Editorial Carousel)
-    const promptTabs = document.querySelectorAll('.prompt-tab');
-    const promptPanels = document.querySelectorAll('.prompt-panel');
-    promptTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const target = tab.getAttribute('data-prompt-tab');
-        promptTabs.forEach((t) => {
-          t.classList.remove('bg-white', 'text-black');
-          t.classList.add('text-zinc-400');
-        });
-        tab.classList.add('bg-white', 'text-black');
-        tab.classList.remove('text-zinc-400');
-        promptPanels.forEach((p) => {
-          const isMatch = p.id === 'prompt-' + target;
-          p.classList.toggle('hidden', !isMatch);
-          p.classList.toggle('grid', isMatch);
-        });
-      });
-    });
-
-    // 5. Copy Buttons for Customization & Prompt Examples
-    document.querySelectorAll('.copy-chip').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const text = btn.getAttribute('data-copy-text') || '';
-        copyToClipboard(text, 'Perintah berhasil disalin! Tempel langsung di chat AI.');
-      });
-    });
-
-    // 6. Download Buttons (Opens configured URL or notifies owner how to attach file URL)
+    // 6. Download Buttons (Memicu auto-download file langsung di browser)
     document.querySelectorAll('.download-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         const key = btn.getAttribute('data-download-key');
         const item = LANDER_LINKS.downloads[key];
         if (!item) return;
+
         if (item.url && item.url.trim() !== '') {
-          window.open(item.url, '_blank', 'noopener,noreferrer');
-          showToast('Membuka link download ' + item.label + '...');
+          try {
+            // Mengambil file sebagai Blob agar browser memaksa download, bukan membuka teks
+            const response = await fetch(item.url);
+            if (!response.ok) throw new Error('File tidak ditemukan');
+            const blob = await response.blob();
+            const blobUrl = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = blobUrl;
+            a.download = item.fileName || 'SKILL.md';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(blobUrl);
+
+            showToast('Mengunduh ' + item.fileName + '...');
+          } catch (err) {
+            // Fallback jika dibuka dari URL eksternal / CORS
+            const a = document.createElement('a');
+            a.href = item.url;
+            a.download = item.fileName || 'SKILL.md';
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast('Membuka download ' + item.label + '...');
+          }
         } else {
           openModal(
             'Siap Dihubungkan: ' + item.label,
-            'Tombol ini sudah siap pakai. Untuk mengaktifkan download langsung di website kamu, cukup tempelkan link Google Drive / hosting file ' + item.fileName + ' pada variabel LANDER_LINKS.downloads.' + key + '.url di bagian bawah kode HTML.'
+            'Tombol ini sudah siap pakai. Untuk mengaktifkan download langsung di website kamu, cukup tempelkan path file (misal ./downloads/' + item.fileName + ') atau link hosting pada variabel LANDER_LINKS.downloads.' + key + '.url di bagian bawah kode HTML.'
           );
         }
       });
