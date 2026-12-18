@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Carousel Skill Pack — Panduan & Akses File SKILL.md</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#000000',
+            surface: '#111114',
+            surfaceLight: '#1c1c21',
+            appleBlue: '#2997ff',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #000000;
+      color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .glass-nav {
+      background: rgba(18, 18, 22, 0.72);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+    .bento-card {
+      background: linear-gradient(180deg, rgba(28, 28, 33, 0.85) 0%, rgba(17, 17, 20, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .bento-card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .hero-glow {
+      background:
+        radial-gradient(60% 45% at 50% 0%, rgba(41, 151, 255, 0.18) 0%, rgba(41, 151, 255, 0) 70%),
+        radial-gradient(45% 40% at 85% 20%, rgba(168, 85, 247, 0.12) 0%, rgba(168, 85, 247, 0) 70%);
+    }
+    .text-gradient {
+      background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .text-gradient-blue {
+      background: linear-gradient(90deg, #60a5fa 0%, #2997ff 50%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .faq-item[data-open="true"] {
+      border-color: rgba(41, 151, 255, 0.32);
+      box-shadow: 0 10px 30px -15px rgba(41, 151, 255, 0.2);
+    }
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.28s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.22s ease;
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+      color: #2997ff;
+    }
+    .faq-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="selection:bg-blue-500/30 selection:text-white">
+
+  <!-- 1. TOP REMINDER BANNER (SIMPAN URL LANDER) -->
+  <div class="bg-gradient-to-r from-blue-600/20 via-indigo-500/20 to-purple-600/20 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2 text-zinc-200 text-center sm:text-left">
+        <i data-lucide="bookmark-check" class="w-4 h-4 text-appleBlue shrink-0"></i>
+        <span>
+          <strong class="text-white font-semibold">Penting:</strong> Simpan (Bookmark) URL halaman ini untuk akses ulang file <code class="px-1.5 py-0.5 rounded bg-white/10 text-blue-300 font-mono text-xs">SKILL.md</code> &amp; update gratis ke depannya.
+        </span>
+      </div>
+      <button id="copyUrlBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white font-medium transition text-xs shrink-0">
+        <i data-lucide="link" class="w-3.5 h-3.5"></i>
+        <span>Salin URL Halaman</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- STICKY NAVIGATION -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 font-semibold text-sm tracking-tight text-white">
+        <span class="w-7 h-7 rounded-lg bg-zinc-900 border border-white/15 flex items-center justify-center shadow-inner">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="4" width="12" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M18 6.5V17.5" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round"/><path d="M21 9V15" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><path d="M6.5 9.5H11.5M6.5 13H10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <span>AI Skill Pack</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-zinc-400">
+        <a href="#lisensi" class="hover:text-white transition">Lisensi</a>
+        <a href="#tools" class="hover:text-white transition">Tools</a>
+        <a href="#panduan" class="hover:text-white transition">Panduan</a>
+        <a href="#download" class="hover:text-white transition">Download</a>
+        <a href="#customisasi" class="hover:text-white transition">Customisasi</a>
+        <a href="#bonus" class="hover:text-white transition">Bonus</a>
+        <a href="#faq" class="hover:text-white transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#download" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-appleBlue hover:bg-blue-400 text-white text-xs font-semibold transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Download File</span>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" class="md:hidden p-2 rounded-lg text-zinc-300 hover:bg-white/10 transition">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-black/95 px-4 py-3 space-y-1">
+      <a href="#lisensi" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-zinc-300 hover:bg-white/10 hover:text-white">Lisensi &amp; Disclaimer</a>
+      <a href="#tools" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-zinc-300 hover:bg-white/10 hover:text-white">Rekomendasi Tools</a>
+      <a href="#panduan" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-zinc-300 hover:bg-white/10 hover:text-white">Panduan Penggunaan</a>
+      <a href="#download" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-zinc-300 hover:bg-white/10 hover:text-white">Download File SKILL.md</a>
+      <a href="#customisasi" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-zinc-300 hover:bg-white/10 hover:text-white">Customisasi &amp; Contoh Prompt</a>
+      <a href="#bonus" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-zinc-300 hover:bg-white/10 hover:text-white">Bonus Web App Gratis</a>
+      <a href="#faq" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-zinc-300 hover:bg-white/10 hover:text-white">F.A.Q</a>
+    </div>
+  </header>
+
+  <main id="top" class="hero-glow">
+
+    <!-- 2. HERO: JUDUL HEADLINE & KETERANGAN PRODUK DIGITAL -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-28 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-zinc-300 mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Member Access Area &bull; Produk Digital File SKILL.md</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] text-gradient mb-6">
+        Buat Carousel Berkualitas<br />
+        <span class="text-gradient-blue">Dalam Hitungan Menit.</span>
+      </h1>
+
+      <p class="max-w-2xl mx-auto text-base sm:text-lg text-zinc-400 leading-relaxed mb-10">
+        Paket file instruksi AI siap pakai (<code class="text-zinc-200 font-mono text-sm">SKILL.md</code>) yang mengubah asisten AI kamu menjadi sutradara sekaligus desainer carousel—lengkap dengan alur A–Z, audit sumber, konsistensi karakter, tipografi rapi, hingga caption multi-platform.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-14">
+        <a href="#download" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition shadow-lg shadow-white/10">
+          <i data-lucide="download-cloud" class="w-4 h-4"></i>
+          <span>Akses &amp; Download 2 File Skill</span>
+        </a>
+        <a href="#panduan" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white font-medium text-sm transition">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Baca Panduan Pemula</span>
+        </a>
+      </div>
+
+      <!-- Mini Spec Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto">
+        <div class="bento-card rounded-2xl p-4 text-left">
+          <div class="text-xs text-zinc-500 mb-1">Format Produk</div>
+          <div class="text-sm font-semibold text-white">2 File SKILL.md</div>
+        </div>
+        <div class="bento-card rounded-2xl p-4 text-left">
+          <div class="text-xs text-zinc-500 mb-1">Alur Kerja</div>
+          <div class="text-sm font-semibold text-white">Menu Cepat A–Z</div>
+        </div>
+        <div class="bento-card rounded-2xl p-4 text-left">
+          <div class="text-xs text-zinc-500 mb-1">Output AI</div>
+          <div class="text-sm font-semibold text-white">Gambar &amp; Prompt</div>
+        </div>
+        <div class="bento-card rounded-2xl p-4 text-left">
+          <div class="text-xs text-zinc-500 mb-1">Akses Update</div>
+          <div class="text-sm font-semibold text-emerald-400">Gratis via Halaman Ini</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 & 4. LISENSI PENGGUNAAN & DISCLAIMER -->
+    <section id="lisensi" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-white/10">
+      <div class="mb-10">
+        <p class="text-xs font-semibold uppercase tracking-widest text-appleBlue mb-2">Ketentuan &amp; Transparansi</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Lisensi Penggunaan &amp; Disclaimer</h2>
+        <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">Mohon baca hak penggunaan file <code class="text-zinc-200 font-mono text-xs">SKILL.md</code> sebelum mulai menggunakannya agar tetap aman dan berkah.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+        <!-- Diperbolehkan -->
+        <div class="bento-card rounded-3xl p-6 sm:p-8 border-emerald-500/20">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-white">Yang Diperbolehkan</h3>
+              <p class="text-xs text-emerald-400/90">Personal &amp; Commercial Content License</p>
+            </div>
+          </div>
+          <ul class="space-y-3 text-sm text-zinc-300">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+              <span>Menggunakan file <code class="text-zinc-200 font-mono text-xs">SKILL.md</code> di tools AI pribadi tanpa batas jumlah produksi konten.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+              <span>Memposting hasil carousel di akun media sosial pribadi, akun dakwah, bisnis, maupun akun klien jasa konten kamu.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+              <span>Memodifikasi preset internal (seperti warna, font default, atau watermark akun) khusus untuk kebutuhan produksi sendiri.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+              <span>Menggunakan hasil konten untuk monetisasi, edukasi, atau promosi produk/jasa secara langsung.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tidak Diperbolehkan -->
+        <div class="bento-card rounded-3xl p-6 sm:p-8 border-rose-500/20">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-2xl bg-rose-500/15 border border-rose-500/25 flex items-center justify-center">
+              <i data-lucide="x-circle" class="w-5 h-5 text-rose-400"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-white">Yang Tidak Diperbolehkan</h3>
+              <p class="text-xs text-rose-400/90">Larangan Distribusi &amp; Klaim Ulang</p>
+            </div>
+          </div>
+          <ul class="space-y-3 text-sm text-zinc-300">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="x" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i>
+              <span>Menjual ulang, menyewakan, atau menyertakan file <code class="text-zinc-200 font-mono text-xs">SKILL.md</code> sebagai bonus produk digital lain (PLR/MRR tidak berlaku).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="x" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i>
+              <span>Membagikan file mentah atau link halaman download ini ke grup umum, Telegram, Drive publik, atau pihak lain yang tidak membeli.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="x" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i>
+              <span>Mengklaim struktur instruksi atau file skill sebagai karya cipta sendiri lalu mendistribusikannya ulang.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="x" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i>
+              <span>Menggunakan skill untuk membuat konten hoaks, ujaran kebencian, atau menyalahi adab dan hukum yang berlaku.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4. Disclaimer Card -->
+      <div class="bento-card rounded-3xl p-6 sm:p-7 border-amber-500/20 bg-amber-500/[0.04]">
+        <div class="flex flex-col sm:flex-row items-start gap-4">
+          <div class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center shrink-0">
+            <i data-lucide="shield-alert" class="w-5 h-5 text-amber-400"></i>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-base font-semibold text-white">Disclaimer Produk Digital</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed">
+              Produk ini adalah <strong>file instruksi sistem AI (<code class="font-mono text-xs text-amber-200">SKILL.md</code>)</strong>, bukan aplikasi atau software mandiri. Kualitas dan konsistensi hasil akhir bergantung pada platform AI yang kamu gunakan, paket langganan AI masing-masing (gratis/berbayar), serta instruksi topik yang dimasukkan. Khusus untuk konten kisah islami, meskipun skill dilengkapi audit sumber, pengguna tetap dianjurkan melakukan pengecekan ulang terhadap dalil, ejaan, dan visual sebelum dipublikasikan ke audiens luas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. REKOMENDASI TOOLS -->
+    <section id="tools" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-white/10">
+      <div class="mb-10">
+        <p class="text-xs font-semibold uppercase tracking-widest text-appleBlue mb-2">Ekosistem AI</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Rekomendasi Tools yang Dibutuhkan</h2>
+        <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">Pilih salah satu platform AI utama di bawah ini untuk menjalankan file <code class="text-zinc-200 font-mono text-xs">SKILL.md</code> dan mengeksekusi kontennya.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-2xl bg-blue-500/15 border border-blue-500/25 flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Gemini</title><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-0-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-1-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-2-_R_0_)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-0-_R_0_" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-1-_R_0_" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-2-_R_0_" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></svg>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-semibold">Utama</span>
+            </div>
+            <h3 class="text-base font-semibold text-white mb-1.5">Google Gemini</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              Paling direkomendasikan. Mendukung impor langsung fitur <strong>Skills / Gems</strong> sekaligus generate gambar carousel berbahasa Indonesia yang tajam dalam satu chat.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 text-xs text-zinc-500">Mode: Produksi Langsung &amp; Prompt</div>
+        </div>
+
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-2xl bg-orange-500/15 border border-orange-500/25 flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Claude</title><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></svg>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-300 text-[11px] font-medium">Naskah Kuat</span>
+            </div>
+            <h3 class="text-base font-semibold text-white mb-1.5">Claude (Projects / Skills)</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              Sangat kuat untuk menyusun alur storytelling yang halus, audit sumber rapi, dan menghasilkan prompt siap copy-paste ke image generator.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 text-xs text-zinc-500">Mode: Prompt Saja</div>
+        </div>
+
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="currentColor" fill-rule="evenodd" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>OpenAI</title><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-300 text-[11px] font-medium">Alternatif</span>
+            </div>
+            <h3 class="text-base font-semibold text-white mb-1.5">ChatGPT (Projects / GPTs)</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              Unggah file <code class="font-mono text-[11px] text-zinc-300">SKILL.md</code> ke <em>Project Files</em> atau <em>Custom GPT Instructions</em> untuk menjalankan alur konsep hingga generate gambar.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 text-xs text-zinc-500">Mode: Produksi Langsung &amp; Prompt</div>
+        </div>
+
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-2xl bg-purple-500/15 border border-purple-500/25 flex items-center justify-center">
+                <svg class="w-6 h-6" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Canva</title><defs><linearGradient id="canvaBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00C4CC"/><stop offset="55%" stop-color="#2F80ED"/><stop offset="100%" stop-color="#7D2AE8"/></linearGradient></defs><path fill="url(#canvaBrandGrad)" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zM6.962 7.68c.754 0 1.337.549 1.405 1.2.069.583-.171 1.097-.822 1.406-.343.171-.48.172-.549.069-.034-.069 0-.137.069-.206.617-.514.617-.926.548-1.508-.034-.378-.308-.618-.583-.618-1.2 0-2.914 2.674-2.674 4.629.103.754.549 1.646 1.509 1.646.308 0 .65-.103.96-.24.5-.264.799-.47 1.097-.8-.073-.885.704-2.046 1.851-2.046.515 0 .926.205.96.583.068.514-.377.582-.514.582s-.378-.034-.378-.17c-.034-.138.309-.07.275-.378-.035-.206-.24-.274-.446-.274-.72 0-1.131.994-1.029 1.611.035.275.172.549.447.549.205 0 .514-.31.617-.755.068-.308.343-.514.583-.514.102 0 .17.034.205.171v.138c-.034.137-.137.548-.102.651 0 .069.034.171.17.171.092 0 .436-.18.777-.459.117-.59.253-1.298.253-1.357.034-.24.137-.48.617-.48.103 0 .171.034.205.171v.138l-.136.617c.445-.583 1.097-.994 1.508-.994.172 0 .309.102.309.274 0 .103 0 .274-.069.446-.137.377-.309.96-.412 1.474 0 .137.035.274.207.274.171 0 .685-.206 1.096-.754l.007-.004c-.002-.068-.007-.134-.007-.202 0-.411.035-.754.104-.994.068-.274.411-.514.617-.514.103 0 .205.069.205.171 0 .035 0 .103-.034.137-.137.446-.24.857-.24 1.269 0 .24.034.582.102.788 0 .034.035.069.07.069.068 0 .548-.445.89-1.028-.308-.206-.48-.549-.48-.96 0-.72.446-1.097.858-1.097.343 0 .617.24.617.72 0 .308-.103.65-.274.96h.102a.77.77 0 0 0 .584-.24.293.293 0 0 1 .134-.117c.335-.425.83-.74 1.41-.74.48 0 .924.205.959.582.068.515-.378.618-.515.618l-.002-.002c-.138 0-.377-.035-.377-.172 0-.137.309-.068.274-.376-.034-.206-.24-.275-.446-.275-.686 0-1.13.891-1.028 1.611.034.275.171.583.445.583.206 0 .515-.308.652-.754.068-.274.343-.514.583-.514.103 0 .17.034.205.171 0 .069 0 .206-.137.652-.17.308-.171.48-.137.617.034.274.171.48.309.583.034.034.068.102.068.102 0 .069-.034.138-.137.138-.034 0-.068 0-.103-.035-.514-.205-.72-.548-.789-.891-.205.24-.445.377-.72.377-.445 0-.89-.411-.96-.926a1.609 1.609 0 0 1 .075-.649c-.203.13-.422.203-.623.203h-.17c-.447.652-.927 1.098-1.27 1.303a.896.896 0 0 1-.377.104c-.068 0-.171-.035-.205-.104-.095-.152-.156-.392-.193-.667-.481.527-1.145.805-1.453.805-.343 0-.548-.206-.582-.55v-.376c.102-.754.377-1.2.377-1.337a.074.074 0 0 0-.069-.07c-.24 0-1.028.824-1.166 1.373l-.103.445c-.068.309-.377.515-.582.515-.103 0-.172-.035-.206-.172v-.137l.046-.233c-.435.31-.87.508-1.075.508-.308 0-.48-.172-.514-.412-.206.274-.445.412-.754.412-.352 0-.696-.24-.862-.593-.244.275-.523.553-.852.764-.48.309-1.028.549-1.68.549-.582 0-1.097-.309-1.371-.583-.412-.377-.651-.96-.686-1.509-.205-1.68.823-3.84 2.4-4.8.378-.205.755-.343 1.132-.343zm9.77 3.291c-.104 0-.172.172-.172.343 0 .274.137.583.309.755a1.74 1.74 0 0 0 .102-.583c0-.343-.137-.515-.24-.515z"/></svg>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-300 text-[11px] font-medium">Pendukung</span>
+            </div>
+            <h3 class="text-base font-semibold text-white mb-1.5">Nano Banana Pro / Canva</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              Opsional bila kamu memilih <em>Mode Prompt Saja</em> untuk merender gambar terpisah atau ingin memberi sentuhan akhir logo/font manual di Canva.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 text-xs text-zinc-500">Opsional / Finishing</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PANDUAN PENGGUNAAN RAMAH PEMULA / GAPTEK -->
+    <section id="panduan" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-white/10">
+      <div class="mb-10">
+        <p class="text-xs font-semibold uppercase tracking-widest text-appleBlue mb-2">Step-by-Step Mudah</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Panduan Penggunaan untuk Pemula</h2>
+        <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">Tidak perlu paham coding sama sekali. Cukup ikuti 4 langkah sederhana ini dari HP maupun laptop.</p>
+      </div>
+
+      <!-- 4 Visual Steps -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="bento-card rounded-3xl p-6">
+          <div class="text-xs font-bold text-appleBlue mb-3">LANGKAH 01</div>
+          <h3 class="text-base font-semibold text-white mb-2">Download File Skill</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Klik tombol download di bagian bawah untuk menyimpan file <code class="text-zinc-200 font-mono text-xs">SKILL.md</code> ke HP atau laptop kamu.</p>
+        </div>
+        <div class="bento-card rounded-3xl p-6">
+          <div class="text-xs font-bold text-appleBlue mb-3">LANGKAH 02</div>
+          <h3 class="text-base font-semibold text-white mb-2">Masukkan ke Tools AI</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Upload file tersebut ke menu <strong>Skills / Gems / Projects</strong> di platform AI pilihanmu (lihat panduan per platform di bawah).</p>
+        </div>
+        <div class="bento-card rounded-3xl p-6">
+          <div class="text-xs font-bold text-appleBlue mb-3">LANGKAH 03</div>
+          <h3 class="text-base font-semibold text-white mb-2">Panggil &amp; Pilih Menu</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Ketik nama skill (misal <code class="text-blue-300 font-mono text-xs">@storyteller-islami</code>), lalu balas kode preferensi yang kamu mau seperti memilih menu restoran.</p>
+        </div>
+        <div class="bento-card rounded-3xl p-6">
+          <div class="text-xs font-bold text-appleBlue mb-3">LANGKAH 04</div>
+          <h3 class="text-base font-semibold text-white mb-2">Review &amp; Posting</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Setujui konsep slide, generate visual <strong>1 per 1</strong> atau <strong>langsung semua</strong>, lalu salin Paket Upload untuk langsung diposting.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Platform Setup Tabs -->
+      <div class="bento-card rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-lg font-semibold text-white">Cara Memasang File di Platform AI Kamu</h3>
+            <p class="text-xs sm:text-sm text-zinc-400">Klik tab platform yang kamu gunakan untuk melihat langkah klik-demi-klik.</p>
+          </div>
+          <div class="inline-flex p-1 rounded-full bg-white/5 border border-white/10 self-start" role="tablist">
+            <button type="button" data-platform-tab="gemini" class="platform-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-black transition">Gemini</button>
+            <button type="button" data-platform-tab="claude" class="platform-tab px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition">Claude</button>
+            <button type="button" data-platform-tab="chatgpt" class="platform-tab px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition">ChatGPT</button>
+          </div>
+        </div>
+
+        <div id="platform-gemini" class="platform-panel space-y-3 text-sm text-zinc-300">
+          <p class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-300 flex items-center justify-center text-xs font-bold shrink-0">1</span><span>Buka <strong>Gemini</strong> lalu masuk ke menu <strong>Skills</strong> (atau <strong>Gem Manager &rarr; New Gem</strong> jika menggunakan Gems).</span></p>
+          <p class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-300 flex items-center justify-center text-xs font-bold shrink-0">2</span><span>Unggah file <code class="font-mono text-xs text-blue-300">SKILL.md</code> (atau buka file dengan Notepad/TextEdit, lalu <em>Copy-Paste</em> seluruh isinya ke kolom <strong>Instructions</strong>).</span></p>
+          <p class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-300 flex items-center justify-center text-xs font-bold shrink-0">3</span><span>Klik <strong>Simpan</strong>, lalu mulai chat baru dan ketik <code class="font-mono text-xs text-blue-300">@storyteller-islami</code> atau <code class="font-mono text-xs text-blue-300">@editorial-carousel</code>.</span></p>
+        </div>
+
+        <div id="platform-claude" class="platform-panel hidden space-y-3 text-sm text-zinc-300">
+          <p class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center text-xs font-bold shrink-0">1</span><span>Buka <strong>Claude</strong>, masuk ke menu <strong>Projects</strong>, lalu klik <strong>Create Project</strong> (beri nama misal: <em>Carousel Studio</em>).</span></p>
+          <p class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center text-xs font-bold shrink-0">2</span><span>Pada bagian <strong>Project Knowledge</strong>, klik tombol tambah (+) dan unggah file <code class="font-mono text-xs text-orange-300">SKILL.md</code> (atau tempel ke <em>Custom Instructions</em>).</span></p>
+          <p class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center text-xs font-bold shrink-0">3</span><span>Mulai chat di dalam Project tersebut dan ketik perintah seperti <em>"Jalankan storyteller-islami, beri saya menu preferensi."</em></span></p>
+        </div>
+
+        <div id="platform-chatgpt" class="platform-panel hidden space-y-3 text-sm text-zinc-300">
+          <p class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0">1</span><span>Buka <strong>ChatGPT</strong>, buat <strong>Project</strong> baru di sidebar kiri (atau buat <strong>Custom GPT</strong> di menu Explore GPTs).</span></p>
+          <p class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0">2</span><span>Unggah file <code class="font-mono text-xs text-emerald-300">SKILL.md</code> ke <strong>Project Files</strong>, lalu tambahkan instruksi singkat: <em>"Selalu ikuti seluruh aturan dan alur kerja di dalam file SKILL.md terlampir."</em></span></p>
+          <p class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0">3</span><span>Mulai percakapan di dalam Project tersebut dan langsung pilih menu preferensi yang muncul.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TOMBOL DOWNLOAD FILE (2 TOMBOL) -->
+    <section id="download" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-white/10">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-xs font-semibold uppercase tracking-widest text-appleBlue mb-2">Akses File Utama</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Download File SKILL.md</h2>
+        <p class="text-sm sm:text-base text-zinc-400 mt-2">Unduh kedua file skill berikut dan simpan di folder yang mudah ditemukan sebelum diunggah ke tools AI kamu.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- File 1: storyteller-islami -->
+        <div class="bento-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -top-24 -right-24 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/25 text-amber-300 text-xs font-semibold">
+                <i data-lucide="book-marked" class="w-3.5 h-3.5"></i>
+                <span>Skill 01 &bull; Kisah Islami</span>
+              </span>
+              <span class="text-xs font-mono text-zinc-500">v2.0 &bull; .md</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2">storyteller-islami</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Khusus merancang carousel kisah nabi, sahabat, sirah, tarikh, atsar, dan ulama. Dilengkapi <strong>Source Safety Audit</strong> (4 label sumber), aturan sensor cahaya Nabi, mode <em>faceless</em> ON/OFF, menu cepat <code class="text-zinc-200 font-mono text-xs">A1–F2</code>, hingga Paket Upload multi-platform.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-7">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-zinc-300">Audit Sumber</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-zinc-300">Faceless &amp; Adab Visual</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-zinc-300">Font D1–D4</span>
+            </div>
+          </div>
+          <button type="button" data-download-key="storytellerIslami" class="download-btn w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-zinc-200 text-black font-semibold text-sm transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download storyteller-islami (SKILL.md)</span>
+          </button>
+        </div>
+
+        <!-- File 2: editorial-carousel -->
+        <div class="bento-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -top-24 -right-24 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/15 border border-blue-500/25 text-blue-300 text-xs font-semibold">
+                <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                <span>Skill 02 &bull; Refleksi &amp; Umum</span>
+              </span>
+              <span class="text-xs font-mono text-zinc-500">v1.0 &bull; .md</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2">editorial-carousel</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Dirancang untuk konten refleksi hidup, <em>healing</em>, memaafkan, parenting, psikologi populer, dan edukasi non-kisah. Menonjolkan <strong>Giant Dry-Brush Headline</strong> + subteks tulisan tangan rapi dengan satu objek metafora visual yang kuat.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-7">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-zinc-300">Clean Editorial Symbolic</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-zinc-300">Brush &amp; Handwritten</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-zinc-300">Bebas Topik</span>
+            </div>
+          </div>
+          <button type="button" data-download-key="editorialCarousel" class="download-btn w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-appleBlue hover:bg-blue-400 text-white font-semibold text-sm transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download editorial-carousel (SKILL.md)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PANDUAN PERINTAH TAMBAHAN UNTUK CUSTOMISASI DESAIN -->
+    <section id="customisasi" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-white/10">
+      <div class="mb-10">
+        <p class="text-xs font-semibold uppercase tracking-widest text-appleBlue mb-2">Kontrol Penuh Output AI</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Panduan Perintah Customisasi Desain</h2>
+        <p class="text-sm sm:text-base text-zinc-400 mt-2 max-w-2xl">Ingin mengubah gaya, warna, ukuran, atau memperbaiki satu slide tertentu? Klik <strong>Salin</strong> pada perintah tambahan di bawah lalu tempel di chat AI kamu.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bento-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-blue-300 mb-2">
+              <i data-lucide="maximize-2" class="w-4 h-4"></i>
+              <span>Ganti Rasio Kanvas</span>
+            </div>
+            <p class="text-sm text-zinc-300 font-mono bg-black/40 border border-white/10 rounded-xl p-3 leading-relaxed">
+              Ubah rasio seluruh slide menjadi 4:5 portrait (atau 9:16 untuk Story/TikTok) dan jaga teks tetap lega di area aman.
+            </p>
+          </div>
+          <button type="button" data-copy-text="Ubah rasio seluruh slide menjadi 4:5 portrait (atau 9:16 untuk Story/TikTok) dan jaga teks tetap lega di area aman." class="copy-chip inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 text-xs font-medium text-zinc-200 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin Perintah</span>
+          </button>
+        </div>
+
+        <div class="bento-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-purple-300 mb-2">
+              <i data-lucide="type" class="w-4 h-4"></i>
+              <span>Ganti Pairing Font</span>
+            </div>
+            <p class="text-sm text-zinc-300 font-mono bg-black/40 border border-white/10 rounded-xl p-3 leading-relaxed">
+              Gunakan font Editorial Brush &amp; Handwritten (judul all-caps dry brush tebal + subteks tulisan tangan spidol rapi).
+            </p>
+          </div>
+          <button type="button" data-copy-text="Gunakan font Editorial Brush & Handwritten (judul all-caps dry brush tebal + subteks tulisan tangan spidol rapi)." class="copy-chip inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 text-xs font-medium text-zinc-200 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin Perintah</span>
+          </button>
+        </div>
+
+        <div class="bento-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-amber-300 mb-2">
+              <i data-lucide="palette" class="w-4 h-4"></i>
+              <span>Ubah Palet Warna &amp; Mood</span>
+            </div>
+            <p class="text-sm text-zinc-300 font-mono bg-black/40 border border-white/10 rounded-xl p-3 leading-relaxed">
+              Ganti palet warna ke Forest Sage &amp; Warm Cream dengan pencahayaan pagi yang lembut dan kontras teks gelap.
+            </p>
+          </div>
+          <button type="button" data-copy-text="Ganti palet warna ke Forest Sage & Warm Cream dengan pencahayaan pagi yang lembut dan kontras teks gelap." class="copy-chip inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 text-xs font-medium text-zinc-200 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin Perintah</span>
+          </button>
+        </div>
+
+        <div class="bento-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-emerald-300 mb-2">
+              <i data-lucide="wand-2" class="w-4 h-4"></i>
+              <span>Perbaiki 1 Slide Spesifik</span>
+            </div>
+            <p class="text-sm text-zinc-300 font-mono bg-black/40 border border-white/10 rounded-xl p-3 leading-relaxed">
+              Revisi Slide 3 saja: perbaiki ejaan teks dan pastikan karakter pria benar-benar faceless tanpa garis alis atau hidung. Jangan ubah komposisi lain.
+            </p>
+          </div>
+          <button type="button" data-copy-text="Revisi Slide 3 saja: perbaiki ejaan teks dan pastikan karakter pria benar-benar faceless tanpa garis alis atau hidung. Jangan ubah komposisi lain." class="copy-chip inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 text-xs font-medium text-zinc-200 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin Perintah</span>
+          </button>
+        </div>
+
+        <div class="bento-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-sky-300 mb-2">
+              <i data-lucide="badge-check" class="w-4 h-4"></i>
+              <span>Atur Watermark &amp; Nomor Slide</span>
+            </div>
+            <p class="text-sm text-zinc-300 font-mono bg-black/40 border border-white/10 rounded-xl p-3 leading-relaxed">
+              Pasang watermark @akun_kamu di tengah bawah dengan dudukan pill halus, dan sembunyikan badge kecil di atas judul mulai Slide 2.
+            </p>
+          </div>
+          <button type="button" data-copy-text="Pasang watermark @akun_kamu di tengah bawah dengan dudukan pill halus, dan sembunyikan badge kecil di atas judul mulai Slide 2." class="copy-chip inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 text-xs font-medium text-zinc-200 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin Perintah</span>
+          </button>
+        </div>
+
+        <div class="bento-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-rose-300 mb-2">
+              <i data-lucide="zap" class="w-4 h-4"></i>
+              <span>Eksekusi Batch Cepat</span>
+            </div>
+            <p class="text-sm text-zinc-300 font-mono bg-black/40 border border-white/10 rounded-xl p-3 leading-relaxed">
+              Slide 1 sudah cocok. Langsung generate Slide 2 sampai Slide terakhir sekaligus dengan mengunci gaya, warna, dan font dari Slide 1.
+            </p>
+          </div>
+          <button type="button" data-copy-text="Slide 1 sudah cocok. Langsung generate Slide 2 sampai Slide terakhir sekaligus dengan mengunci gaya, warna, dan font dari Slide 1." class="copy-chip inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 text-xs font-medium text-zinc-200 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin Perintah</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTOH PERINTAH / PROMPT PENERAPAN DI TOOLS AI -->
+    <section id="contoh-prompt" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-appleBlue mb-2">Siap Copy-Paste</p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Contoh Perintah Penerapan di AI</h2>
+          <p class="text-sm sm:text-base text-zinc-400 mt-2">Pilih skill yang ingin kamu uji, lalu salin contoh perintahnya langsung ke kolom chat AI.</p>
+        </div>
+
+        <div class="inline-flex p-1 rounded-full bg-white/5 border border-white/10 self-start" role="tablist">
+          <button type="button" data-prompt-tab="islami" class="prompt-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-black transition">Storyteller Islami</button>
+          <button type="button" data-prompt-tab="editorial" class="prompt-tab px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition">Editorial Carousel</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Storyteller Islami -->
+      <div id="prompt-islami" class="prompt-panel grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+          <div>
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-amber-300 mb-2">1. Mulai dari Menu</span>
+            <h3 class="text-base font-semibold text-white mb-2">Buka Pilihan Preferensi</h3>
+            <p class="text-xs sm:text-sm font-mono text-zinc-300 bg-black/50 border border-white/10 rounded-xl p-3.5">@storyteller-islami</p>
+            <p class="text-xs text-zinc-400 mt-3">Cocok jika kamu ingin melihat dulu daftar kode opsi A1–F2 sebelum menentukan topik.</p>
+          </div>
+          <button type="button" data-copy-text="@storyteller-islami" class="copy-chip w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin Prompt</span>
+          </button>
+        </div>
+
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+          <div>
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-amber-300 mb-2">2. Format Kode Cepat</span>
+            <h3 class="text-base font-semibold text-white mb-2">Langsung ke Konsep &amp; Slide</h3>
+            <p class="text-xs sm:text-sm font-mono text-zinc-300 bg-black/50 border border-white/10 rounded-xl p-3.5 leading-relaxed">@storyteller-islami A1, B3, C1, D3, E3, F1 (@namaakun) - Kisah Nabi Yunus a.s. ditelan Ikan Besar</p>
+            <p class="text-xs text-zinc-400 mt-3">AI langsung menyusun audit sumber dan struktur 8 slide sesuai style Watercolor + Light Blue Pastel.</p>
+          </div>
+          <button type="button" data-copy-text="@storyteller-islami A1, B3, C1, D3, E3, F1 (@namaakun) - Kisah Nabi Yunus a.s. ditelan Ikan Besar" class="copy-chip w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin Prompt</span>
+          </button>
+        </div>
+
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+          <div>
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-amber-300 mb-2">3. Minta Ide Konten</span>
+            <h3 class="text-base font-semibold text-white mb-2">Cari 5 Ide Cerita Baru</h3>
+            <p class="text-xs sm:text-sm font-mono text-zinc-300 bg-black/50 border border-white/10 rounded-xl p-3.5 leading-relaxed">@storyteller-islami beri aku 5 ide kisah sahabat yang jarang dibahas untuk carousel 8 slide</p>
+            <p class="text-xs text-zinc-400 mt-3">Sangat membantu saat buntu ide; AI menyajikan 5 pilihan lengkap dengan sumber &amp; premisnya.</p>
+          </div>
+          <button type="button" data-copy-text="@storyteller-islami beri aku 5 ide kisah sahabat yang jarang dibahas untuk carousel 8 slide" class="copy-chip w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin Prompt</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 2: Editorial Carousel -->
+      <div id="prompt-editorial" class="prompt-panel hidden grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+          <div>
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-blue-300 mb-2">1. Mode Default Cepat</span>
+            <h3 class="text-base font-semibold text-white mb-2">Gaya Editorial Brush &amp; Navy</h3>
+            <p class="text-xs sm:text-sm font-mono text-zinc-300 bg-black/50 border border-white/10 rounded-xl p-3.5 leading-relaxed">@editorial-carousel default - Haruskah Kita Memaafkan Orang yang Merusak Hidup Kita? (watermark @namaakun)</p>
+            <p class="text-xs text-zinc-400 mt-3">Langsung memakai latar putih bersih, objek metafora kuat, dan pairing font Brush + Handwritten.</p>
+          </div>
+          <button type="button" data-copy-text="@editorial-carousel default - Haruskah Kita Memaafkan Orang yang Merusak Hidup Kita? (watermark @namaakun)" class="copy-chip w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin Prompt</span>
+          </button>
+        </div>
+
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+          <div>
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-blue-300 mb-2">2. Custom Kode Lengkap</span>
+            <h3 class="text-base font-semibold text-white mb-2">Konten Parenting / Self-Growth</h3>
+            <p class="text-xs sm:text-sm font-mono text-zinc-300 bg-black/50 border border-white/10 rounded-xl p-3.5 leading-relaxed">@editorial-carousel A1, B3, C1, D1, E2, F1 (@namaakun) - 5 Tanda Hati Kamu Sedang Lelah Secara Emosional</p>
+            <p class="text-xs text-zinc-400 mt-3">Memadukan tekstur cat air hangat (*Warm Cream &amp; Terracotta*) dengan simbol metafora lembut.</p>
+          </div>
+          <button type="button" data-copy-text="@editorial-carousel A1, B3, C1, D1, E2, F1 (@namaakun) - 5 Tanda Hati Kamu Sedang Lelah Secara Emosional" class="copy-chip w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin Prompt</span>
+          </button>
+        </div>
+
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+          <div>
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-blue-300 mb-2">3. Mode Prompt Saja</span>
+            <h3 class="text-base font-semibold text-white mb-2">Untuk Render di Tool Eksternal</h3>
+            <p class="text-xs sm:text-sm font-mono text-zinc-300 bg-black/50 border border-white/10 rounded-xl p-3.5 leading-relaxed">@editorial-carousel A2, B5, C1, D2, E5, F2 - Kenapa Semakin Dewasa Lingkaran Pertemanan Semakin Kecil?</p>
+            <p class="text-xs text-zinc-400 mt-3">Menghasilkan seluruh blok prompt siap salin tanpa watermark dengan gaya Dark Moody Editorial.</p>
+          </div>
+          <button type="button" data-copy-text="@editorial-carousel A2, B5, C1, D2, E5, F2 - Kenapa Semakin Dewasa Lingkaran Pertemanan Semakin Kecil?" class="copy-chip w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin Prompt</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. BONUS SPESIAL: LINK AKSES WEB APP GRATIS (2 TOMBOL) -->
+    <section id="bonus" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-white/10">
+      <div class="rounded-[2rem] p-7 sm:p-12 border border-indigo-400/25 bg-gradient-to-br from-indigo-950/50 via-[#111118] to-blue-950/40 relative overflow-hidden">
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-purple-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold mb-4">
+            <i data-lucide="gift" class="w-3.5 h-3.5"></i>
+            <span>Bonus Spesial Gratis untuk Pembeli</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3">Akses Gratis 2 Web App Pendukung</h2>
+          <p class="text-sm sm:text-base text-zinc-300 max-w-2xl mb-8 leading-relaxed">
+            Sebagai apresiasi, kamu juga mendapatkan akses gratis ke dua Web App interaktif yang bisa langsung dibuka dari browser HP maupun laptop tanpa perlu instal aplikasi tambahan.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Web App 1 -->
+            <div class="rounded-2xl p-6 bg-black/45 border border-white/10 flex flex-col justify-between gap-5">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Bonus Web App #1</span>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-semibold">GRATIS</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-1.5">Web App Pendukung 1</h3>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                  Alat bantu berbasis browser yang ringan, responsif, dan langsung siap dipakai untuk menunjang produktivitas harian maupun riset kontenmu.
+                </p>
+              </div>
+              <button type="button" data-webapp-key="webApp1" class="webapp-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-zinc-200 text-black font-semibold text-sm transition">
+                <span>Buka Web App 1</span>
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Web App 2 -->
+            <div class="rounded-2xl p-6 bg-black/45 border border-white/10 flex flex-col justify-between gap-5">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-semibold text-blue-400 uppercase tracking-wider">Bonus Web App #2</span>
+                  <span class="px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300 text-[11px] font-semibold">GRATIS</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-1.5">Web App Pendukung 2</h3>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                  Akses penuh tanpa biaya langganan untuk melengkapi workflow kreatif kamu langsung dari perangkat mana saja.
+                </p>
+              </div>
+              <button type="button" data-webapp-key="webApp2" class="webapp-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-appleBlue hover:bg-blue-400 text-white font-semibold text-sm transition">
+                <span>Buka Web App 2</span>
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. F.A.Q -->
+    <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 pb-24 border-t border-white/10">
+      <div class="text-center mb-10">
+        <p class="text-xs font-semibold uppercase tracking-widest text-appleBlue mb-2">Pertanyaan Umum</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-3" id="faqList">
+        <div class="faq-item bento-card rounded-2xl" data-open="true">
+          <button type="button" class="faq-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-left">
+            <span class="text-sm sm:text-base font-semibold text-white">Apakah file SKILL.md ini bisa dipakai lewat HP saja?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-zinc-400 shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <div class="px-6 pb-5 pt-3 border-t border-white/10 text-sm text-zinc-400 leading-relaxed">
+                Bisa banget. Kamu cukup download file <code class="text-zinc-200 font-mono text-xs">SKILL.md</code> di HP, lalu unggah (atau salin isinya) ke aplikasi Gemini, Claude, atau ChatGPT. Setelah terpasang sekali, kamu tinggal memanggilnya lewat chat biasa kapan pun ingin membuat carousel.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bento-card rounded-2xl" data-open="false">
+          <button type="button" class="faq-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-left">
+            <span class="text-sm sm:text-base font-semibold text-white">Apakah saya wajib berlangganan AI versi berbayar?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-zinc-400 shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <div class="px-6 pb-5 pt-3 border-t border-white/10 text-sm text-zinc-400 leading-relaxed">
+                Tidak wajib. Kamu tetap bisa menjalankan file ini di akun gratis (dengan batas kuota harian masing-masing platform AI). Namun untuk produksi gambar cepat tanpa batas harian yang ketat, akun berbayar seperti Gemini Advanced / Claude Pro / ChatGPT Plus akan terasa jauh lebih leluasa.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bento-card rounded-2xl" data-open="false">
+          <button type="button" class="faq-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-left">
+            <span class="text-sm sm:text-base font-semibold text-white">Apa bedanya storyteller-islami dan editorial-carousel?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-zinc-400 shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <div class="px-6 pb-5 pt-3 border-t border-white/10 text-sm text-zinc-400 leading-relaxed">
+                <strong>storyteller-islami</strong> dirancang khusus untuk kisah naratif islami (nabi, sahabat, sirah, ulama) lengkap dengan audit sumber 4 label dan aturan adab visual (sensor cahaya Nabi &amp; mode <em>faceless</em>). Sementara <strong>editorial-carousel</strong> bebas dipakai untuk topik refleksi hidup, <em>healing</em>, parenting, edukasi, dan <em>self-improvement</em> non-kisah.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bento-card rounded-2xl" data-open="false">
+          <button type="button" class="faq-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-left">
+            <span class="text-sm sm:text-base font-semibold text-white">Bagaimana jika saat generate gambar ada typo atau detail kurang pas?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-zinc-400 shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <div class="px-6 pb-5 pt-3 border-t border-white/10 text-sm text-zinc-400 leading-relaxed">
+                Kamu tidak perlu mengulang dari awal. Cukup balas di chat: <em>"Revisi Slide 4 saja: perbaiki kata X menjadi Y tanpa mengubah desain lainnya."</em> AI akan mengedit khusus slide tersebut dengan tetap menjaga konsistensi warna dan karakter.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bento-card rounded-2xl" data-open="false">
+          <button type="button" class="faq-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-left">
+            <span class="text-sm sm:text-base font-semibold text-white">Bagaimana cara mengganti watermark menjadi nama akun saya sendiri?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-zinc-400 shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <div class="px-6 pb-5 pt-3 border-t border-white/10 text-sm text-zinc-400 leading-relaxed">
+                Pada menu preferensi di awal chat, cukup pilih <strong>F1 (@namaakun_kamu)</strong> atau pilih <strong>F2</strong> jika ingin tanpa watermark sama sekali. Kamu juga bisa mengedit tulisan watermark default langsung di dalam file <code class="text-zinc-200 font-mono text-xs">SKILL.md</code> sebelum diunggah.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bento-card rounded-2xl" data-open="false">
+          <button type="button" class="faq-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-left">
+            <span class="text-sm sm:text-base font-semibold text-white">Bagaimana cara mendapatkan update file jika nanti ada versi baru?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-zinc-400 shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <div class="px-6 pb-5 pt-3 border-t border-white/10 text-sm text-zinc-400 leading-relaxed">
+                Semua pembaruan file <code class="text-zinc-200 font-mono text-xs">SKILL.md</code> akan diperbarui langsung pada tombol download di halaman ini. Itulah sebabnya sangat disarankan untuk menyimpan (bookmark) URL halaman ini agar kamu bisa mengecek dan mengunduh versi terbaru kapan saja tanpa biaya tambahan.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-black">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-zinc-300" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="4" width="12" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M18 6.5V17.5" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round"/><path d="M21 9V15" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/><path d="M6.5 9.5H11.5M6.5 13H10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>AI Carousel Skill Pack &bull; Member Access Lander</span>
+      </div>
+      <p>Simpan URL halaman ini untuk akses download &amp; pembaruan berkala.</p>
+    </div>
+  </footer>
+
+  <!-- IN-PAGE TOAST NOTIFICATION -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-zinc-900/95 border border-white/15 shadow-2xl text-sm text-white backdrop-blur-xl">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+      <span id="toastText">Berhasil disalin!</span>
+    </div>
+  </div>
+
+  <!-- MODAL LINK CONFIG INFO (UNTUK TOMBOL BONUS / DOWNLOAD YANG BELUM DIISI URL) -->
+  <div id="linkModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bento-card rounded-3xl max-w-md w-full p-6 sm:p-7 border-white/15">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modalTitle" class="text-lg font-bold text-white">Akses Link</h3>
+        <button id="closeModalBtn" type="button" aria-label="Tutup modal" class="p-1.5 rounded-lg text-zinc-400 hover:bg-white/10 hover:text-white transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p id="modalDesc" class="text-sm text-zinc-300 leading-relaxed mb-5"></p>
+      <button id="modalConfirmBtn" type="button" class="w-full py-2.5 rounded-xl bg-appleBlue hover:bg-blue-400 text-white text-sm font-semibold transition">
+        Mengerti
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI LINK DOWNLOAD & WEB APP (GANTI URL DI SINI SAAT DEPLOY)
+    // =========================================================================
+    const LANDER_LINKS = {
+      downloads: {
+        storytellerIslami: {
+          label: 'storyteller-islami (SKILL.md)',
+          fileName: 'storyteller-islami-SKILL.md',
+          url: '', // <-- Isi URL Google Drive / Lynk / Cloudflare di sini (misal: 'https://drive.google.com/...')
+        },
+        editorialCarousel: {
+          label: 'editorial-carousel (SKILL.md)',
+          fileName: 'editorial-carousel-SKILL.md',
+          url: '', // <-- Isi URL Google Drive / Lynk / Cloudflare di sini
+        },
+      },
+      webApps: {
+        webApp1: {
+          label: 'Bonus Web App #1',
+          url: '', // <-- Isi URL Web App Gratis 1 di sini (misal: 'https://app1.domainkamu.com')
+        },
+        webApp2: {
+          label: 'Bonus Web App #2',
+          url: '', // <-- Isi URL Web App Gratis 2 di sini (misal: 'https://app2.domainkamu.com')
+        },
+      },
+    };
+
+    // Init Lucide Icons
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      if (!toast || !toastText) return;
+      toastText.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2800);
+    }
+
+    // Copy Helper (Clipboard API + Fallback)
+    function copyToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Gagal menyalin otomatis. Silakan salin manual.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Modal Helper
+    const linkModal = document.getElementById('linkModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    function openModal(title, desc) {
+      modalTitle.textContent = title;
+      modalDesc.textContent = desc;
+      linkModal.classList.remove('hidden');
+      linkModal.classList.add('flex');
+    }
+    function closeModal() {
+      linkModal.classList.add('hidden');
+      linkModal.classList.remove('flex');
+    }
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('modalConfirmBtn').addEventListener('click', closeModal);
+    linkModal.addEventListener('click', (e) => {
+      if (e.target === linkModal) closeModal();
+    });
+
+    // 1. Copy Current URL Button
+    document.getElementById('copyUrlBtn').addEventListener('click', () => {
+      const url = window.location.href && window.location.href.startsWith('http')
+        ? window.location.href
+        : 'https://domainkamu.com/akses-skill-pack';
+      copyToClipboard(url, 'URL halaman berhasil disalin! Simpan di Notes atau Bookmark.');
+    });
+
+    // 2. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 3. Platform Setup Tabs (Gemini / Claude / ChatGPT)
+    const platformTabs = document.querySelectorAll('.platform-tab');
+    const platformPanels = document.querySelectorAll('.platform-panel');
+    platformTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-platform-tab');
+        platformTabs.forEach((t) => {
+          t.classList.remove('bg-white', 'text-black');
+          t.classList.add('text-zinc-400');
+        });
+        tab.classList.add('bg-white', 'text-black');
+        tab.classList.remove('text-zinc-400');
+        platformPanels.forEach((p) => {
+          p.classList.toggle('hidden', p.id !== 'platform-' + target);
+        });
+      });
+    });
+
+    // 4. Prompt Example Tabs (Storyteller Islami / Editorial Carousel)
+    const promptTabs = document.querySelectorAll('.prompt-tab');
+    const promptPanels = document.querySelectorAll('.prompt-panel');
+    promptTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-prompt-tab');
+        promptTabs.forEach((t) => {
+          t.classList.remove('bg-white', 'text-black');
+          t.classList.add('text-zinc-400');
+        });
+        tab.classList.add('bg-white', 'text-black');
+        tab.classList.remove('text-zinc-400');
+        promptPanels.forEach((p) => {
+          const isMatch = p.id === 'prompt-' + target;
+          p.classList.toggle('hidden', !isMatch);
+          p.classList.toggle('grid', isMatch);
+        });
+      });
+    });
+
+    // 5. Copy Buttons for Customization & Prompt Examples
+    document.querySelectorAll('.copy-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const text = btn.getAttribute('data-copy-text') || '';
+        copyToClipboard(text, 'Perintah berhasil disalin! Tempel langsung di chat AI.');
+      });
+    });
+
+    // 6. Download Buttons (Opens configured URL or notifies owner how to attach file URL)
+    document.querySelectorAll('.download-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-download-key');
+        const item = LANDER_LINKS.downloads[key];
+        if (!item) return;
+        if (item.url && item.url.trim() !== '') {
+          window.open(item.url, '_blank', 'noopener,noreferrer');
+          showToast('Membuka link download ' + item.label + '...');
+        } else {
+          openModal(
+            'Siap Dihubungkan: ' + item.label,
+            'Tombol ini sudah siap pakai. Untuk mengaktifkan download langsung di website kamu, cukup tempelkan link Google Drive / hosting file ' + item.fileName + ' pada variabel LANDER_LINKS.downloads.' + key + '.url di bagian bawah kode HTML.'
+          );
+        }
+      });
+    });
+
+    // 7. Bonus Web App Buttons
+    document.querySelectorAll('.webapp-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-webapp-key');
+        const item = LANDER_LINKS.webApps[key];
+        if (!item) return;
+        if (item.url && item.url.trim() !== '') {
+          window.open(item.url, '_blank', 'noopener,noreferrer');
+          showToast('Membuka ' + item.label + '...');
+        } else {
+          openModal(
+            'Siap Dihubungkan: ' + item.label,
+            'Tombol bonus ini sudah siap digunakan. Cukup masukkan URL Web App kamu pada variabel LANDER_LINKS.webApps.' + key + '.url di bagian konfigurasi script HTML.'
+          );
+        }
+      });
+    });
+
+    // 8. FAQ Accordion
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const isOpen = item.getAttribute('data-open') === 'true';
+        document.querySelectorAll('.faq-item').forEach((other) => {
+          other.setAttribute('data-open', 'false');
+        });
+        item.setAttribute('data-open', isOpen ? 'false' : 'true');
+      });
+    });
+  </script>
+</body>
+</html>
